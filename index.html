@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shweta Rawat | Full-Stack & AI Engineer</title>
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Navigation Bar -->
   <nav class="navbar">
@@ -38,46 +42,86 @@
 
     <!-- Hero Section -->
     <section class="hero-section">
-      <div class="status-badge">
-        <span class="pulse-dot"></span>
-        <code>OPEN_TO_WORK</code>
+      <div class="hero-copy">
+        <div class="status-badge reveal">
+          <span class="pulse-dot"></span>
+          <code>OPEN_TO_WORK</code>
+        </div>
+
+        <div class="hero-header reveal">
+          <h1>Shweta Rawat</h1>
+          <p class="role-text">Full-Stack Bu<span class="cursor">_</span></p>
+        </div>
+
+        <p class="hero-description reveal">
+          I turn AI ideas into things people can actually use — from applied NLP systems to full-stack products built for real users, real constraints, and real impact.
+        </p>
+
+        <div class="meta-tags reveal">
+          <div class="meta-tag">
+            <code>LOCATION="Pune, Maharashtra, IN"</code>
+          </div>
+          <div class="meta-tag">
+            <code>TZ="UTC+05:30"</code>
+          </div>
+          <div class="meta-tag clock-tag">
+            <span class="clock-dot"></span>
+            <code><span id="liveClock">--:--:--</span> IST</code>
+          </div>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+
+        <div class="stats-bar reveal" id="statsBar">
+          <div class="stat-item">
+            <div class="stat-number" data-count="9.61" data-decimals="2">0.00</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="4" data-suffix="+">0</div>
+            <div class="stat-label">Hackathons</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="10" data-suffix="+">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-header">
-        <h1>Shweta Rawat</h1>
-        <p class="role-text">Full-Stack Bu<span class="cursor">_</span></p>
-      </div>
+      <div class="hero-visual">
+        <div class="glow-orb orb-a" aria-hidden="true"></div>
+        <div class="glow-orb orb-b" aria-hidden="true"></div>
 
-      <p class="hero-description">
-        I turn AI ideas into things people can actually use — from applied NLP systems to full-stack products built for real users, real constraints, and real impact.
-      </p>
+        <div class="portrait-wrap">
+          <div class="portrait-frame" id="portraitFrame">
+            <span class="frame-corner tl"></span>
+            <span class="frame-corner tr"></span>
+            <span class="frame-corner bl"></span>
+            <span class="frame-corner br"></span>
 
-      <div class="meta-tags">
-        <div class="meta-tag">
-          <code>LOCATION="Pune, Maharashtra, IN"</code>
-        </div>
-        <div class="meta-tag">
-          <code>TZ="UTC+05:30"</code>
-        </div>
-      </div>
+            <div class="portrait-inner">
+              <img src="assets/shweta-portrait.jpg" alt="Portrait of Shweta Rawat" class="portrait-img" width="900" height="1125" />
+              <div class="portrait-tint"></div>
+              <div class="portrait-scan"></div>
+            </div>
 
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View Projects</a>
-        <a href="#contact" class="btn-secondary">Get in Touch</a>
-      </div>
+            <div class="chip chip-1"><span class="chip-dot"></span>CGPA 9.61</div>
+            <div class="chip chip-2">4+ hackathons</div>
+            <div class="chip chip-3">AI / ML engineer</div>
+            <div class="chip chip-4">Pune, IN</div>
+          </div>
+        </div>
 
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-number">9.61</div>
-          <div class="stat-label">CGPA</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">4+</div>
-          <div class="stat-label">Hackathons</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">10+</div>
-          <div class="stat-label">Projects</div>
+        <div class="live-terminal">
+          <div class="live-head">
+            <span class="live-dot"></span>
+            <span class="live-title">SYSTEM.LOG</span>
+            <span class="live-time" id="feedTime">--:--:--</span>
+          </div>
+          <div class="live-lines" id="termFeed" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -100,7 +144,7 @@
 
       <div class="projects-grid">
         <!-- P01: NutriSync -->
-        <article class="project-card" data-category="ai">
+        <article class="project-card reveal" data-category="ai">
           <div class="card-top">
             <div class="card-meta">
               <span class="project-id">P01</span>
@@ -135,7 +179,7 @@
         </article>
 
         <!-- P02: FactCheckAI -->
-        <article class="project-card" data-category="nlp">
+        <article class="project-card reveal" data-category="nlp">
           <div class="card-top">
             <div class="card-meta">
               <span class="project-id">P02</span>
@@ -170,7 +214,7 @@
         </article>
 
         <!-- P03: Railway Management System -->
-        <article class="project-card" data-category="fullstack">
+        <article class="project-card reveal" data-category="fullstack">
           <div class="card-top">
             <div class="card-meta">
               <span class="project-id">P03</span>
@@ -216,31 +260,31 @@
       </div>
 
       <div class="timeline-grid">
-        <div class="timeline-card">
+        <div class="timeline-card reveal">
           <span class="timeline-badge">INNOTHON 2025</span>
           <h4>MannSuraksha shipped</h4>
           <p>Built an offline-capable NLP sentiment engine end-to-end for an AI mental wellness companion.</p>
         </div>
 
-        <div class="timeline-card">
+        <div class="timeline-card reveal">
           <span class="timeline-badge">HACKATHONS</span>
           <h4>4 hackathons and counting</h4>
           <p>Repeated reps on shipping under pressure — from idea to demo in a weekend, every time.</p>
         </div>
 
-        <div class="timeline-card">
+        <div class="timeline-card reveal">
           <span class="timeline-badge">APPLIED NLP</span>
           <h4>FactCheckAI & misinformation scoring</h4>
           <p>Took on a harder, messier problem — scoring news content for veracity signals with AI-driven text analysis.</p>
         </div>
 
-        <div class="timeline-card">
+        <div class="timeline-card reveal">
           <span class="timeline-badge">FULL-STACK AT SCALE</span>
           <h4>Railway Management System</h4>
           <p>JWT auth, role-based access and real-time seat booking — proving the systems side, not just the AI side.</p>
         </div>
 
-        <div class="timeline-card">
+        <div class="timeline-card reveal">
           <span class="timeline-badge">RIGHT NOW</span>
           <h4>Shipping & open to work</h4>
           <p>CGPA 9.61, actively building, and open to internships and collaborations in AI/ML and full-stack dev.</p>
@@ -257,7 +301,7 @@
         </div>
       </div>
 
-      <div class="code-terminal">
+      <div class="code-terminal reveal">
         <div class="terminal-comment">/*</div>
         <p>I'm Shweta Rawat — an AI/ML engineering student and developer who enjoys turning ideas into working products.</p>
         <p>I'm currently pursuing my B.Tech in Artificial Intelligence & Machine Learning, and my interests lie at the intersection of AI, NLP, Generative AI, and full-stack development.</p>
@@ -273,7 +317,7 @@
     <section id="skills" class="section two-column-section">
       <!-- Left: What I build with -->
       <div>
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <span class="section-tag">~/stack</span>
             <h2>What I build with</h2>
@@ -281,7 +325,7 @@
         </div>
 
         <div class="stack-groups">
-          <div class="stack-box">
+          <div class="stack-box reveal">
             <span class="stack-title">LANGUAGES</span>
             <div class="pill-cloud">
               <span>Python</span>
@@ -292,7 +336,7 @@
             </div>
           </div>
 
-          <div class="stack-box">
+          <div class="stack-box reveal">
             <span class="stack-title">FRONTEND</span>
             <div class="pill-cloud">
               <span>React</span>
@@ -301,7 +345,7 @@
             </div>
           </div>
 
-          <div class="stack-box">
+          <div class="stack-box reveal">
             <span class="stack-title">BACKEND & DATA</span>
             <div class="pill-cloud">
               <span>Node.js</span>
@@ -311,7 +355,7 @@
             </div>
           </div>
 
-          <div class="stack-box">
+          <div class="stack-box reveal">
             <span class="stack-title">TOOLS</span>
             <div class="pill-cloud">
               <span>Git</span>
@@ -325,13 +369,13 @@
       <!-- Right: Next Learning & Contributions -->
       <div class="side-column">
         <div>
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="section-tag">~/roadmap</span>
               <h2>What I'm learning next</h2>
             </div>
           </div>
-          <div class="stack-box">
+          <div class="stack-box reveal">
             <span class="stack-title">LEARNING FOCUS</span>
             <div class="pill-cloud highlight-pills">
               <span>Generative AI</span>
@@ -346,7 +390,7 @@
         </div>
 
         <div class="contributions-block">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="section-tag">~/community</span>
               <h2>How I contribute</h2>
@@ -354,15 +398,15 @@
           </div>
 
           <div class="contribution-cards">
-            <div class="contrib-card">
+            <div class="contrib-card reveal">
               <strong>CODE CLUB • Tech / Co-Lead</strong>
               <p>Contributed to technical event planning, hackathon activities, and community-driven coding initiatives.</p>
             </div>
-            <div class="contrib-card">
+            <div class="contrib-card reveal">
               <strong>NSS VOLUNTEER • Community Initiatives</strong>
               <p>Participated in service-oriented projects and volunteering activities that strengthened teamwork and responsibility.</p>
             </div>
-            <div class="contrib-card">
+            <div class="contrib-card reveal">
               <strong>HACKATHONS • Problem-to-Prototype</strong>
               <p>Continuously turned ideas into demos under pressure, iterating quickly from concept to shipping outcomes.</p>
             </div>
@@ -373,25 +417,25 @@
 
     <!-- Contact & Footer -->
     <footer id="contact" class="footer">
-      <div class="footer-header">
+      <div class="footer-header reveal">
         <h2>Let's build something.</h2>
         <p>Open to internships and collaborations in AI/ML and full-stack development.</p>
       </div>
 
       <div class="contact-grid">
-        <a href="mailto:shwetarawat6106@gmail.com" class="contact-card">
+        <a href="mailto:shwetarawat6106@gmail.com" class="contact-card reveal">
           <span class="contact-label">EMAIL</span>
           <span class="contact-val">shwetarawat6106@gmail.com ↗</span>
         </a>
-        <a href="https://www.linkedin.com/in/shweta-rawat-01a71733a/" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <a href="https://www.linkedin.com/in/shweta-rawat-01a71733a/" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
           <span class="contact-label">LINKEDIN</span>
           <span class="contact-val">/in/shweta-rawat ↗</span>
         </a>
-        <a href="https://github.com/shwetarawat061" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <a href="https://github.com/shwetarawat061" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
           <span class="contact-label">GITHUB</span>
           <span class="contact-val">/shwetarawat061 ↗</span>
         </a>
-        <a href="resume.pdf" download class="contact-card">
+        <a href="resume.pdf" download class="contact-card reveal">
           <span class="contact-label">RESUME</span>
           <span class="contact-val">Download PDF ↓</span>
         </a>
