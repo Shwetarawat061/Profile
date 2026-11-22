@@ -165,10 +165,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedMessages = [
     'boot --profile=shweta.rawat',
     'load stack: python, react, fastapi',
+    'intern: ai-ml @ eduskills',
     'speech ai: verivox loaded',
     'sync projects: 10+ indexed',
     'cgpa: 9.61 / 10.0',
     'scholar: katalyst',
+    'gssoc: open source contributor',
     'focus: genai, rag, speech ai',
     'status: open_to_work = true',
     'location: pune, in (utc+05:30)'
