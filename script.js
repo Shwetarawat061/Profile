@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'Full-Stack Builder',
     'AI / ML Engineer',
     'Applied NLP Explorer',
+    'Generative AI Explorer',
+    'Speech AI Explorer',
     'Rapid Prototyper'
   ];
   let roleIndex = 0;
@@ -162,11 +164,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const termFeed = document.getElementById('termFeed');
   const feedMessages = [
     'boot --profile=shweta.rawat',
-    'load stack: python, react, flask',
+    'load stack: python, react, fastapi',
+    'speech ai: verivox loaded',
     'sync projects: 10+ indexed',
     'cgpa: 9.61 / 10.0',
-    'hackathons: 4+ shipped',
-    'focus: RAG + agentic ai',
+    'scholar: katalyst',
+    'focus: genai, rag, speech ai',
     'status: open_to_work = true',
     'location: pune, in (utc+05:30)'
   ];
