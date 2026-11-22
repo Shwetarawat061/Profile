@@ -265,8 +265,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let currentId = '';
-    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) {
-      currentId = sections.length ? sections[sections.length - 1].id : '';
+    const lastSection = sections[sections.length - 1];
+    const lastTop = lastSection ? lastSection.getBoundingClientRect().top : Infinity;
+
+    if (lastTop < window.innerHeight * 0.75) {
+      currentId = lastSection.id;
     } else {
       const probe = y + window.innerHeight * 0.35;
       sections.forEach(section => {
@@ -288,6 +291,9 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTicking = true;
     }
   }, { passive: true });
+
+  window.addEventListener('load', onScroll);
+  window.addEventListener('hashchange', () => setTimeout(onScroll, 60));
 
   onScroll();
 });
